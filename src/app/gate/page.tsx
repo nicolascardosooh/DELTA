@@ -37,7 +37,7 @@ function GateForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-azul-delta-dark px-4">
+    <div className="theme-light canvas-night flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-10 text-center">
           <Image
@@ -45,18 +45,18 @@ function GateForm() {
             alt="Delta"
             width={56}
             height={56}
-            className="mx-auto h-14 w-14 object-contain"
+            className="mx-auto h-14 w-14 rounded-2xl object-contain"
             priority
           />
-          <p className="mt-4 font-display text-sm font-semibold tracking-[0.3em] text-white">
+          <p className="mt-4 font-display text-lg font-medium tracking-[0.2em] text-white">
             DELTA
           </p>
           <p className="mt-3 text-sm text-white/60">Acesso restrito à pré-visualização</p>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 bg-white p-6 sm:p-8">
+        <form onSubmit={onSubmit} className="hairline space-y-5 rounded-3xl bg-night-2 p-6 sm:p-8">
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-[0.14em] text-delta-mute">
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-steel">
               Senha
             </span>
             <input
@@ -65,15 +65,15 @@ function GateForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-2 w-full border-0 border-b border-slate-200 bg-transparent py-3 text-sm outline-none focus:border-azul-delta"
+              className="field-dark"
               placeholder="Digite a senha"
             />
           </label>
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-red-300">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-azul-delta py-3.5 text-sm font-semibold text-white transition hover:bg-azul-delta-dark disabled:opacity-60"
+            className="w-full rounded-full bg-white py-3.5 text-sm font-semibold text-night transition hover:bg-white/90 active:scale-[0.96] disabled:opacity-60"
           >
             {loading ? "Validando…" : "Entrar"}
           </button>
@@ -87,7 +87,7 @@ export default function GatePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-azul-delta-dark text-white/60">
+        <div className="theme-light flex min-h-screen items-center justify-center bg-night text-white/60">
           Carregando…
         </div>
       }

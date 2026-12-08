@@ -20,8 +20,8 @@ export default function SectionHeading({
       <div className="mb-4 flex items-center gap-3">
         {index && (
           <span
-            className={`font-display text-xs font-semibold tracking-[0.2em] ${
-              light ? "text-white/50" : "text-azul-delta/60"
+            className={`font-mono text-xs font-medium tracking-normal ${
+              light ? "text-white/50" : "text-azul-delta-light"
             }`}
           >
             {index}

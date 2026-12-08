@@ -1,12 +1,15 @@
+"use client";
+
+import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { site } from "@/lib/site";
 
 export default function EssenceSection() {
   return (
-    <section className="relative overflow-hidden bg-azul-delta py-24 text-white sm:py-28">
+    <section className="relative overflow-hidden bg-azul-delta-dark py-24 text-white sm:py-28">
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-10 top-1/2 -translate-y-1/2 font-display text-[40vw] font-bold leading-none text-white/[0.04]"
+        className="pointer-events-none absolute -left-10 top-1/2 -translate-y-1/2 font-display text-[40vw] font-bold leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)]"
       >
         Δ
       </div>
@@ -24,18 +27,34 @@ export default function EssenceSection() {
               Números bem cuidados liberam tempo e clareza. Nosso papel é ser o suporte contábil
               que permite à sua empresa crescer com pé no chão.
             </blockquote>
-            <p className="mt-6 text-sm tracking-wide text-white/55">
+            <p className="mt-6 font-mono text-xs tracking-wide text-white/55">
               {site.fullName} · Triunfo / RS
             </p>
           </div>
 
-          <div className="space-y-0 border-t border-white/15">
-            {site.essence.map((item) => (
-              <div key={item.title} className="border-b border-white/15 py-7">
+          <div>
+            {site.essence.map((item, i) => (
+              <div key={item.title} className="relative py-7">
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px origin-left bg-white/20"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                />
                 <h3 className="font-display text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">{item.description}</p>
               </div>
             ))}
+            <motion.span
+              aria-hidden
+              className="block h-px origin-left bg-white/20"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            />
           </div>
         </div>
       </div>

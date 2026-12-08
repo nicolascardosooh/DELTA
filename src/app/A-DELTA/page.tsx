@@ -1,74 +1,91 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
+import PageHero from "@/components/PageHero";
+import SpotlightCard from "@/components/SpotlightCard";
+import JourneySection from "@/components/HomeComponents/JourneySection";
+import FinalCta from "@/components/HomeComponents/FinalCta";
+import { InView, WhatsAppCta } from "@/components/motion/primitives";
+import { site, waMessages } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "A Delta",
+  description: `Conheça a ${site.fullName}, escritório de contabilidade em Triunfo/RS.`,
+};
 
 export default function ADeltaPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="theme-light min-h-screen bg-night text-white">
       <Navbar />
       <main>
-        <section className="border-b border-slate-200 bg-delta-mist pt-32 pb-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="font-display text-xs font-semibold tracking-[0.2em] text-azul-delta/60">
-              01 / A Delta
-            </p>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-delta-ink sm:text-5xl">
-              Assessoria contábil com precisão e proximidade
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-delta-mute">{site.tagline}</p>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="A Delta · Triunfo/RS"
+          title="Precisão nos números."
+          accent="Proximidade nas pessoas."
+          description={site.tagline}
+        >
+          <WhatsAppCta message={waMessages.heroClient} variant="primary" className="px-7 py-4 text-[15px]">
+            Quero ser cliente
+          </WhatsAppCta>
+        </PageHero>
 
-        <section className="py-20">
-          <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-2 lg:items-center sm:px-6 lg:px-8">
-            <div className="relative aspect-[4/3] overflow-hidden bg-delta-mist">
-              <Image
-                src="/images/fundo2.jpg"
-                alt="Delta"
-                fill
-                className="object-cover"
-                sizes="50vw"
-              />
-            </div>
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-delta-ink sm:text-3xl">
-                Próximos o suficiente para entender o seu negócio
+        <section className="bg-night py-24 sm:py-32">
+          <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20 lg:px-8">
+            <InView>
+              <div className="hairline relative flex aspect-square items-center justify-center overflow-hidden rounded-[32px] bg-night-2">
+                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(79,140,255,0.22),transparent)]" />
+                <Image
+                  src="/images/logodelta.png"
+                  alt={site.fullName}
+                  width={240}
+                  height={240}
+                  className="relative h-40 w-40 rounded-3xl object-contain shadow-[0_30px_80px_-20px_rgba(30,68,147,0.9)] sm:h-52 sm:w-52"
+                />
+                <p className="absolute bottom-6 left-6 font-mono text-[11px] text-steel">
+                  CNPJ {site.cnpj}
+                </p>
+              </div>
+            </InView>
+            <InView delay={0.1}>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-signal">Quem somos</p>
+              <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+                Próximos o suficiente para entender o seu negócio.
               </h2>
-              <p className="mt-4 leading-relaxed text-delta-mute">
-                A {site.fullName} une rotina contábil bem feita e orientação clara — atendimento
-                presencial e online em Triunfo/RS.
+              <p className="mt-6 text-white/65 sm:text-lg">
+                A {site.fullName} une rotina contábil bem feita e orientação clara. Atendemos presencialmente
+                em Triunfo/RS e região e de forma digital em todo o Brasil.
               </p>
-              <p className="mt-6 text-xs tracking-wide text-slate-400">
-                {site.legalName} · CNPJ {site.cnpj}
-              </p>
-            </div>
+              <blockquote className="mt-8 border-l border-signal/60 pl-5 font-display text-xl italic leading-relaxed text-white/85">
+                Números bem cuidados liberam tempo e clareza. Nosso papel é ser o suporte contábil que permite à
+                sua empresa crescer com pé no chão.
+              </blockquote>
+            </InView>
           </div>
         </section>
 
-        <section className="bg-azul-delta py-20 text-white">
+        <section className="bg-night pb-24 sm:pb-32">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-semibold sm:text-3xl">Nossa essência</h2>
-            <div className="mt-10 divide-y divide-white/15 border-y border-white/15">
-              {site.essence.map((item) => (
-                <div key={item.title} className="grid gap-3 py-7 md:grid-cols-[240px_1fr]">
-                  <h3 className="font-display font-semibold">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-white/75">{item.description}</p>
-                </div>
+            <InView className="max-w-2xl">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-signal">Nossa essência</p>
+              <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+                O que guia o nosso trabalho.
+              </h2>
+            </InView>
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {site.essence.map((e, i) => (
+                <SpotlightCard key={e.title} index={i}>
+                  <span className="font-mono text-xs text-steel">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-8 font-display text-2xl font-medium">{e.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">{e.description}</p>
+                </SpotlightCard>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="py-16 text-center">
-          <Link
-            href="/Contato"
-            className="inline-flex bg-azul-delta px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-azul-delta-dark"
-          >
-            Quero ser cliente
-          </Link>
-        </section>
+        <JourneySection />
+        <FinalCta />
       </main>
       <Footer />
     </div>

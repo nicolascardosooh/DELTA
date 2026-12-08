@@ -1,49 +1,42 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import SpotlightCard from "@/components/SpotlightCard";
+import { WhatsAppCta } from "@/components/motion/primitives";
+import { waMessages } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Blog" };
+
+const topics = ["Tributário", "Departamento Pessoal", "Gestão financeira"];
 
 export default function BlogPage() {
-  const slots = Array.from({ length: 3 }, (_, i) => i);
-
   return (
-    <div className="min-h-screen bg-white">
+    <div className="theme-light min-h-screen bg-night text-white">
       <Navbar />
-      <main className="pt-32 pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-display text-xs font-semibold tracking-[0.2em] text-azul-delta/60">
-            04 / Blog
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-delta-ink">
-            Conteúdo útil para a gestão
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-delta-mute">
-            Artigos e avisos entram aqui. Publicamos com o tempo.
-          </p>
-
-          <div className="mt-14 divide-y divide-slate-200 border-y border-slate-200">
-            {slots.map((i) => (
-              <article key={i} className="grid gap-4 py-8 sm:grid-cols-[120px_1fr]">
-                <span className="font-display text-sm text-azul-delta/40">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.14em] text-slate-300">Categoria</p>
-                  <h2 className="mt-2 font-display text-xl font-semibold text-slate-300">
-                    Título do artigo
-                  </h2>
-                  <p className="mt-2 text-sm text-slate-300">Resumo em breve.</p>
-                </div>
-              </article>
-            ))}
+      <main>
+        <PageHero
+          eyebrow="Blog"
+          title="Conteúdo útil"
+          accent="para quem decide."
+          description="Artigos e avisos sobre impostos, folha e gestão entram aqui em breve."
+        />
+        <section className="bg-night py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-4 md:grid-cols-3">
+              {topics.map((t, i) => (
+                <SpotlightCard key={t} index={i}>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-steel">{t}</p>
+                  <h2 className="mt-6 font-display text-2xl font-medium text-white/40">Em breve</h2>
+                  <p className="mt-2 text-sm text-white/40">Primeiros artigos em preparação.</p>
+                </SpotlightCard>
+              ))}
+            </div>
+            <WhatsAppCta message={waMessages.fab} variant="ghost" className="mt-12">
+              Tem uma dúvida? Pergunte a um contador
+            </WhatsAppCta>
           </div>
-
-          <p className="mt-12 text-sm text-delta-mute">
-            Dúvidas?{" "}
-            <Link href="/Contato" className="font-medium text-azul-delta hover:underline">
-              Fale conosco
-            </Link>
-          </p>
-        </div>
+        </section>
       </main>
       <Footer />
     </div>

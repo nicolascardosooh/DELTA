@@ -118,6 +118,89 @@ export const site = {
   ],
 } as const;
 
+/** Pre-filled WhatsApp messages, one per CTA context. */
+export const waMessages = {
+  hero: "Olá, equipe Delta! Vim pelo site e quero falar com um contador sobre a minha empresa.",
+  heroClient: "Olá, equipe Delta! Quero ser cliente. Podemos conversar sobre a contabilidade da minha empresa?",
+  nav: "Olá, equipe Delta! Quero ser cliente. Podem me passar mais informações?",
+  fab: "Olá, equipe Delta! Estou no site e gostaria de tirar uma dúvida.",
+  das: "Olá, equipe Delta! Quero ajuda para deixar o DAS e os impostos da minha empresa em dia.",
+  regime: (faturamento: string, melhor: string) =>
+    `Olá, equipe Delta! Fiz a simulação no site com faturamento anual de ${faturamento} e o ${melhor} pareceu mais vantajoso. Quero um diagnóstico tributário da minha empresa.`,
+  advisory: "Olá, equipe Delta! Tenho uma dúvida sobre o regime tributário da minha empresa.",
+  diagnostico: "Olá, equipe Delta! Quero solicitar o diagnóstico gratuito da minha empresa.",
+  trocar: "Olá, equipe Delta! Quero trocar de contador sem burocracia. Como funciona a transição?",
+  faq: (pergunta: string) => `Olá, equipe Delta! Li no site sobre "${pergunta}" e quero entender melhor o meu caso.`,
+  service: (servico: string) => `Olá, equipe Delta! Tenho interesse em ${servico}. Podemos conversar?`,
+} as const;
+
+/** The four core offers shown on the home page. */
+export const coreServices = [
+  {
+    id: "abertura",
+    tab: "Abertura",
+    title: "Abertura de Empresa",
+    kicker: "MEI, ME, LTDA e holdings",
+    description:
+      "Do CNPJ ao alvará: escolhemos com você o tipo societário, o CNAE e o regime certo antes do primeiro faturamento.",
+    points: ["Contrato social e CNPJ", "Inscrições municipal e estadual", "Regime tributário definido desde o início"],
+    wa: "abertura de empresa",
+  },
+  {
+    id: "consultiva",
+    tab: "Consultiva",
+    title: "Contabilidade Consultiva",
+    kicker: "Números que viram decisão",
+    description:
+      "Balancetes, DRE e indicadores explicados em linguagem de dono de empresa, com reunião periódica e canal direto com o contador.",
+    points: ["DRE e fluxo de caixa mensais", "Indicadores de margem e custo", "BPO financeiro opcional"],
+    wa: "contabilidade consultiva",
+  },
+  {
+    id: "tributario",
+    tab: "Tributário",
+    title: "Planejamento Tributário",
+    kicker: "Redução legal de impostos",
+    description:
+      "Comparamos Simples Nacional, Lucro Presumido e Lucro Real com os seus números reais e revisamos o enquadramento todo ano.",
+    points: ["Simulação entre regimes", "Revisão de CNAE e anexo", "Recuperação de créditos quando aplicável"],
+    wa: "planejamento tributário",
+  },
+  {
+    id: "pessoal",
+    tab: "Pessoal",
+    title: "Departamento Pessoal",
+    kicker: "Folha sem sustos",
+    description:
+      "Admissões, folha, férias, rescisões, eSocial e FGTS Digital com prazos controlados e conferência antes de cada envio.",
+    points: ["Folha e pró-labore", "eSocial, DCTFWeb e FGTS Digital", "Admissões e rescisões"],
+    wa: "departamento pessoal e folha de pagamento",
+  },
+] as const;
+
+export const faq = [
+  {
+    q: "Como funciona a troca de contador?",
+    a: "Você assina conosco e nós cuidamos do resto: pedimos ao escritório anterior a documentação, conferimos as obrigações pendentes e assumimos a rotina sem interromper a sua operação.",
+  },
+  {
+    q: "Atendem empresas fora de Triunfo?",
+    a: "Sim. Atendemos presencialmente em Triunfo/RS e região e de forma 100% digital em todo o Brasil, com documentos e reuniões online.",
+  },
+  {
+    q: "Qual regime tributário é melhor para mim?",
+    a: "Depende do faturamento, da atividade, da folha e da margem. Fazemos a simulação entre Simples Nacional, Lucro Presumido e Lucro Real com os seus números antes de recomendar.",
+  },
+  {
+    q: "Vocês atendem MEI e profissionais liberais?",
+    a: "Atendemos. Para MEI orientamos a formalização e o momento certo de migrar para ME; para profissionais liberais cuidamos do carnê-leão e da declaração de IR.",
+  },
+  {
+    q: "Quanto custa a contabilidade?",
+    a: "O valor depende do porte, do regime e do volume de notas e funcionários. Após uma conversa rápida enviamos uma proposta objetiva, sem taxas escondidas.",
+  },
+] as const;
+
 export const primaryWhatsApp = site.whatsapp[0].href;
 
 export function whatsappWithText(text: string) {

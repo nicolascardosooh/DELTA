@@ -1,83 +1,85 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
-import {
-  FaCalculator,
-  FaChartLine,
-  FaFileInvoiceDollar,
-  FaUsers,
-  FaBuilding,
-  FaTrademark,
-  FaFileAlt,
-  FaBalanceScale,
-  FaHandshake,
-} from "react-icons/fa";
-import type { IconType } from "react-icons";
+import PageHero from "@/components/PageHero";
+import SpotlightCard from "@/components/SpotlightCard";
+import ServicesPillars from "@/components/HomeComponents/ServicesPillars";
+import FaqSection from "@/components/HomeComponents/FaqSection";
+import FinalCta from "@/components/HomeComponents/FinalCta";
+import { InView, WhatsAppCta } from "@/components/motion/primitives";
+import { site, waMessages } from "@/lib/site";
 
-const icons: IconType[] = [
-  FaCalculator,
-  FaChartLine,
-  FaFileInvoiceDollar,
-  FaUsers,
-  FaBuilding,
-  FaTrademark,
-  FaFileAlt,
-  FaBalanceScale,
-  FaHandshake,
-];
+export const metadata: Metadata = {
+  title: "Serviços",
+  description: "Abertura de empresa, contabilidade consultiva, planejamento tributário, departamento pessoal e mais.",
+};
 
 export default function ServicosPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="theme-light min-h-screen bg-night text-white">
       <Navbar />
-      <main className="pt-32 pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-display text-xs font-semibold tracking-[0.2em] text-azul-delta/70">
-            Serviços
-          </p>
-          <h1 className="mt-4 max-w-2xl font-display text-4xl font-semibold tracking-tight text-delta-ink">
-            O que fazemos
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-delta-mute">
-            Soluções para você ou o seu negócio — contabilidade, fiscal, folha e muito mais.
-          </p>
+      <main>
+        <PageHero
+          eyebrow="Serviços"
+          title="Tudo o que a sua empresa"
+          accent="precisa de um contador."
+          description="Contabilidade, fiscal, folha, abertura e planejamento tributário — para empresas e pessoas físicas de Triunfo/RS e de todo o Brasil."
+        >
+          <WhatsAppCta message={waMessages.diagnostico} variant="primary" className="px-7 py-4 text-[15px]">
+            Solicitar diagnóstico gratuito
+          </WhatsAppCta>
+        </PageHero>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {site.specialties.map((item) => (
-              <article key={item.title} className="border border-slate-200 bg-delta-mist p-7">
-                <h2 className="font-display text-xl font-semibold text-delta-ink">{item.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-delta-mute">{item.description}</p>
-              </article>
-            ))}
-          </div>
+        <ServicesPillars />
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {site.services.map((service, i) => {
-              const Icon = icons[i] ?? FaCalculator;
-              return (
-                <article key={service.title} className="border border-slate-200 bg-white p-7">
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center bg-azul-delta/10 text-azul-delta">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h2 className="font-display text-lg font-semibold text-delta-ink">
-                    {service.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-delta-mute">{service.description}</p>
-                </article>
-              );
-            })}
-          </div>
+        <section className="bg-night pb-24 sm:pb-32">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <InView className="max-w-2xl">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-signal">Para quem</p>
+              <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+                Empresas e pessoas físicas.
+              </h2>
+            </InView>
+            <div className="mt-12 grid gap-4 lg:grid-cols-2">
+              {site.specialties.map((s, i) => (
+                <SpotlightCard key={s.title} index={i} className="sm:p-10">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-steel">Especialidade</p>
+                  <h3 className="mt-3 font-display text-3xl font-medium">{s.title}</h3>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">{s.description}</p>
+                  <WhatsAppCta message={waMessages.service(s.title.toLowerCase())} variant="ghost" className="mt-8">
+                    Falar sobre o meu caso
+                  </WhatsAppCta>
+                </SpotlightCard>
+              ))}
+            </div>
 
-          <div className="mt-14">
-            <Link
-              href="/Contato"
-              className="inline-flex bg-azul-delta px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-azul-delta-dark"
-            >
-              Falar com a Delta
-            </Link>
+            <InView className="mt-24 max-w-2xl">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-signal">Catálogo completo</p>
+              <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+                Serviço a serviço.
+              </h2>
+            </InView>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {site.services.map((s, i) => (
+                <SpotlightCard key={s.title} index={i} className="flex flex-col">
+                  <span className="font-mono text-xs text-steel">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-6 font-display text-2xl font-medium">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">{s.description}</p>
+                  <WhatsAppCta
+                    message={waMessages.service(s.title.toLowerCase())}
+                    variant="ghost"
+                    className="mt-6 !px-4 !py-2 text-xs"
+                  >
+                    Quero esse serviço
+                  </WhatsAppCta>
+                </SpotlightCard>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
+
+        <FaqSection />
+        <FinalCta />
       </main>
       <Footer />
     </div>

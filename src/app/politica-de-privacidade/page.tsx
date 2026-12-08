@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 import Link from "next/link";
 
@@ -202,35 +203,35 @@ const sections: { title: string; items: { n: number; text: string }[] }[] = [
 
 export default function PoliticaPrivacidadePage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="theme-light min-h-screen bg-night text-white">
       <Navbar />
+      <main>
+        <PageHero
+          eyebrow="Legal"
+          title="Política de Privacidade"
+          description={`Como a ${site.fullName} trata os seus dados, em conformidade com a LGPD.`}
+        />
 
-      <main className="pt-32 pb-20">
-        <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-azul-delta">
-            Legal
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            Política de Privacidade
-          </h1>
-          <p className="mt-6 text-base leading-relaxed text-slate-600">
+        <article className="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+          <p className="text-base leading-relaxed text-white/70">
             A presente Política de Privacidade regula a relação entre a empresa{" "}
-            <strong className="font-semibold text-slate-800">{site.legalName}</strong>,
-            inscrita no CNPJ nº {site.cnpj}, com sede à {site.address.full.toUpperCase()}, e
-            os usuários de seus serviços e produtos (consumidores ou demais partes
-            interessadas).
+            <strong className="font-semibold text-white">{site.legalName}</strong>, inscrita no CNPJ nº{" "}
+            {site.cnpj}, com sede à {site.address.full.toUpperCase()}, e os usuários de seus serviços e produtos
+            (consumidores ou demais partes interessadas).
           </p>
 
-          <div className="mt-12 space-y-10">
+          <div className="mt-14 space-y-14">
             {sections.map((section) => (
               <section key={section.title}>
-                <h2 className="mb-4 text-lg font-semibold uppercase tracking-wide text-azul-delta">
+                <h2 className="mb-6 font-display text-2xl font-medium tracking-[-0.02em] text-white">
                   {section.title}
                 </h2>
                 <ol className="space-y-4">
                   {section.items.map((item) => (
-                    <li key={item.n} className="flex gap-3 text-sm leading-relaxed text-slate-700">
-                      <span className="shrink-0 font-semibold text-azul-delta">{item.n}.</span>
+                    <li key={item.n} className="flex gap-4 text-sm leading-relaxed text-white/65">
+                      <span className="w-6 shrink-0 font-mono text-xs leading-6 text-signal">
+                        {String(item.n).padStart(2, "0")}
+                      </span>
                       <span>{item.text}</span>
                     </li>
                   ))}
@@ -239,13 +240,13 @@ export default function PoliticaPrivacidadePage() {
             ))}
           </div>
 
-          <p className="mt-12 border-t border-slate-200 pt-8 text-sm text-slate-500">
+          <p className="mt-16 border-t border-white/10 pt-8 font-mono text-xs text-steel">
             VERSÃO 1.0 — 07/09/2021 · CNPJ {site.cnpj}
           </p>
 
-          <p className="mt-6 text-sm text-slate-600">
+          <p className="mt-6 text-sm text-white/65">
             Dúvidas?{" "}
-            <Link href="/Contato" className="font-medium text-azul-delta hover:underline">
+            <Link href="/Contato" className="font-medium text-white underline-offset-4 hover:underline">
               Página de contato
             </Link>{" "}
             ou WhatsApp{" "}
@@ -253,7 +254,7 @@ export default function PoliticaPrivacidadePage() {
               href={site.whatsapp[0].href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-azul-delta hover:underline"
+              className="font-medium text-white underline-offset-4 hover:underline"
             >
               {site.whatsapp[0].display}
             </a>
@@ -261,7 +262,6 @@ export default function PoliticaPrivacidadePage() {
           </p>
         </article>
       </main>
-
       <Footer />
     </div>
   );

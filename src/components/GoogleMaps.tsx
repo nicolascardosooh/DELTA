@@ -5,12 +5,9 @@ type GoogleMapsProps = {
   heightClass?: string;
 };
 
-export default function GoogleMaps({
-  className = "",
-  heightClass = "h-64",
-}: GoogleMapsProps) {
+export default function GoogleMaps({ className = "", heightClass = "h-64" }: GoogleMapsProps) {
   return (
-    <div className={`w-full overflow-hidden border border-slate-200 ${heightClass} ${className}`}>
+    <div className={`hairline w-full overflow-hidden rounded-3xl bg-night-2 ${heightClass} ${className}`}>
       <iframe
         title={`Mapa — ${site.address.full}`}
         src={site.address.mapsEmbed}
