@@ -83,7 +83,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           href={whatsappWithText(waMessages.nav)}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-night transition duration-300 hover:-translate-y-0.5 hover:bg-wa active:scale-[0.96] lg:inline-flex"
+          className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-night transition duration-300 hover:-translate-y-0.5 hover:bg-[#0e7a3d] active:scale-[0.96] lg:inline-flex"
         >
           Quero ser cliente
         </a>
@@ -156,7 +156,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}
-                className="mt-10 rounded-full bg-wa py-3.5 text-center text-sm font-semibold text-night active:scale-[0.96]"
+                className="mt-10 rounded-full bg-[#0e7a3d] py-3.5 text-center text-sm font-semibold text-[#fff] active:scale-[0.96]"
               >
                 Quero ser cliente
               </a>

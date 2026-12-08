@@ -81,7 +81,7 @@ type WaVariant = "primary" | "ghost" | "light";
 
 const waStyles: Record<WaVariant, string> = {
   primary:
-    "bg-wa text-[#04220f] shadow-[0_10px_30px_-10px_rgba(37,211,102,0.65)] hover:bg-[#2fe072]",
+    "bg-[#0e7a3d] text-[#fff] shadow-[0_10px_30px_-10px_rgba(14,122,61,0.6)] hover:bg-[#0b6633]",
   ghost:
     "hairline bg-white/[0.04] text-white hover:bg-white/[0.08]",
   light: "bg-white text-night hover:bg-white/90",

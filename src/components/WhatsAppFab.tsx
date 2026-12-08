@@ -43,7 +43,7 @@ export default function WhatsAppFab() {
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.94 }}
           transition={SPRING}
-          className="group fixed bottom-5 right-5 z-[100] flex items-center gap-3 rounded-full bg-wa p-3.5 text-[#04220f] shadow-[0_18px_40px_-12px_rgba(37,211,102,0.7)] sm:bottom-7 sm:right-7 sm:pr-5"
+          className="group fixed bottom-5 right-5 z-[100] flex items-center gap-3 rounded-full bg-[#0e7a3d] p-3.5 text-[#fff] shadow-[0_18px_40px_-12px_rgba(14,122,61,0.65)] sm:bottom-7 sm:right-7 sm:pr-5"
         >
           <span className="relative flex h-6 w-6 items-center justify-center">
             <span className="absolute inset-0 animate-ping rounded-full bg-white/40 motion-reduce:animate-none" />

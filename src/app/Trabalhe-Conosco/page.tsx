@@ -147,7 +147,7 @@ export default function TrabalhePage() {
                   </label>
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-wa py-3.5 text-sm font-semibold text-[#04220f] transition hover:bg-[#2fe072] active:scale-[0.96]"
+                    className="w-full rounded-full bg-[#0e7a3d] py-3.5 text-sm font-semibold text-[#fff] transition hover:bg-[#0b6633] active:scale-[0.96]"
                   >
                     Continuar pelo WhatsApp
                   </button>
